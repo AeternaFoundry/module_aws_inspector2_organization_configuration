@@ -10,5 +10,14 @@ resource "aws_inspector2_organization_configuration" "inspector2_organization_co
     lambda          = each.value.auto_enable.lambda
     lambda_code     = each.value.auto_enable.lambda_code
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
